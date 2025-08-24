@@ -1,0 +1,679 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Case for Clinical Exercise Physiology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Teal Accent -->
+    <!-- Application Structure Plan: The application is designed as a narrative journey, guiding the user through four thematic sections: 1) The Problem (costs of inactivity), 2) The Solution (Exercise is Medicine), 3) The Professional (the role and licensure of CEPs), and 4) The Future (technology and trends). This structure was chosen to build a compelling argument, starting with the 'why' (the problem), introducing the 'what' (the solution), defining the 'who' (the professional), and finally exploring the 'how' (the future). Navigation is facilitated by a sticky header, allowing users to jump between sections or scroll sequentially. Key interactions include toggling between pro/con views for licensure and exploring data via charts, making the dense report content more digestible and engaging. -->
+    <!-- Visualization & Content Choices: 1) Economic Cost: Goal is to inform and create impact. Method is dynamic stat cards with animated numbers. Interaction is hover-reveal for more context. Justification is to make large numbers immediately understandable. 2) Licensure Debate: Goal is to compare arguments. Method is a two-column layout with interactive toggle buttons. Interaction is clicking 'Pro' or 'Con' to highlight and focus the user's attention on one side of the argument. Justification is to present a balanced view clearly. 3) Employer Certification Data: Goal is to show a proportion. Method is a Chart.js donut chart. Interaction is tooltip on hover. Justification is to visually represent the gap between certified professionals and employer requirements, supporting the argument for licensure. 4) 2025 Fitness Trends: Goal is to show ranked data. Method is a Chart.js horizontal bar chart. Interaction is tooltip on hover. Justification is to clearly display the top trends shaping the future of the profession. All charts use Chart.js (Canvas) as required. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #147A73;
+            border-bottom-color: #147A73;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+         .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #147A73;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+
+    <header id="main-header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-[#0D5C56]">
+                Exercise is Medicine
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#problem" class="nav-link pb-1">The Problem</a>
+                <a href="#solution" class="nav-link pb-1">The Solution</a>
+                <a href="#professional" class="nav-link pb-1">The Professional</a>
+                <a href="#future" class="nav-link pb-1">The Future</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-2xl">☰</button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4">
+            <a href="#problem" class="block py-2 text-center nav-link">The Problem</a>
+            <a href="#solution" class="block py-2 text-center nav-link">The Solution</a>
+            <a href="#professional" class="block py-2 text-center nav-link">The Professional</a>
+            <a href="#future" class="block py-2 text-center nav-link">The Future</a>
+        </div>
+    </header>
+
+
+    <main>
+        <section id="hero" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-[#0D5C56] mb-4 fade-in">The Professionalization of Clinical Exercise Physiology</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-600 fade-in" style="animation-delay: 0.2s;">
+                    Exploring the critical role of exercise in modern healthcare, the need for professional licensure, and the technological trends shaping the future of medicine.
+                </p>
+            </div>
+        </section>
+
+
+        <section id="problem" class="py-16">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Unseen Pandemic: Costs of Inactivity</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-600">
+                        Physical inactivity is not just a lifestyle choice; it's a primary public health crisis with staggering economic consequences. The healthcare system is structured to treat disease reactively, creating a costly cycle that overlooks the most potent preventative tool: exercise.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                        <h3 class="text-xl font-semibold text-[#147A73]">Annual Cost of Sedentary Patients</h3>
+                        <p class="text-5xl font-bold text-gray-800 my-4" id="cost-stat">$0</p>
+                        <p class="text-gray-600">This is the additional annual healthcare cost to care for a sedentary patient compared to a physically active one, highlighting a massive, preventable financial drain on the system.</p>
+                    </div>
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                        <h3 class="text-xl font-semibold text-[#147A73]">Physician Training Gap</h3>
+                        <p class="text-5xl font-bold text-gray-800 my-4" id="training-stat">0 hrs</p>
+                        <p class="text-gray-600">The average amount of physical activity instruction a medical student receives over four years. This knowledge gap is a primary barrier to integrating exercise prescription into standard care.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="solution" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Prescription for Health: Exercise is Medicine</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-600">
+                        The evidence is clear: regular physical activity is a powerful therapeutic agent for preventing and treating chronic disease. The "Exercise is Medicine" initiative aims to make physical activity assessment and promotion a standard in clinical care, transforming how we approach public health.
+                    </p>
+                </div>
+                <div class="bg-[#EAF6F6] p-8 rounded-xl shadow-inner">
+                    <h3 class="text-2xl font-bold text-center text-[#0D5C56] mb-6">The "Physical Activity Vital Sign" (EVS)</h3>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">🩺</p>
+                            <p class="text-lg font-medium text-gray-700">A simple, two-question screening integrated into patient intake:</p>
+                        </div>
+                        <div>
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="p-4 bg-white/70 rounded-lg"><strong>1. Days per week:</strong> "On average, how many days per week do you engage in moderate to strenuous exercise (like a brisk walk)?"</li>
+                                <li class="p-4 bg-white/70 rounded-lg"><strong>2. Minutes per session:</strong> "On average, how many minutes do you exercise at this level?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center bg-white p-6 rounded-lg">
+                         <h4 class="text-xl font-semibold text-[#147A73]">Impact of EVS Implementation</h4>
+                         <p class="mt-2 text-gray-600">Studies show that this simple, low-cost intervention leads to significant increases in physician counseling, referrals to exercise professionals, and measurable improvements in patient health risk factors.</p>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <button id="generate-tip-btn" class="bg-[#0D5C56] text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-[#147A73] transition-colors duration-300">
+                            Generate a Quick Exercise Tip ✨
+                        </button>
+                        <div id="exercise-tip-output" class="mt-6 p-6 bg-white rounded-lg shadow-md text-gray-700 hidden">
+                            <div class="font-bold text-xl mb-2 text-[#147A73]">Your Personalized Exercise Tip:</div>
+                            <div id="tip-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="professional" class="py-16">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Specialist: The Clinical Exercise Physiologist (CEP)</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">
+                        A CEP is a distinct allied health professional who bridges the gap between a doctor's recommendation and a patient's action. They design and deliver safe, effective exercise programs for patients with chronic diseases. However, the profession faces a critical challenge: a lack of mandatory licensure.
+                    </p>
+                </div>
+               
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">The Licensure Debate: Point/Counterpoint</h3>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                            <div id="licensure-content">
+                                <!-- JS will populate this -->
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">The Certification Gap</h3>
+                         <p class="text-center text-gray-600 mb-4">A 2010 survey revealed a significant gap between available certifications and employer requirements, leaving the public vulnerable. This data underscores the argument that a voluntary system is insufficient for public protection.</p>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                            <div class="chart-container h-80 md:h-96">
+                                <canvas id="certificationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="future" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Future: Technology & Data-Driven Practice</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">
+                        The future of clinical exercise physiology is inextricably linked with technology. Wearables, mobile apps, and data analytics are transforming how exercise is prescribed, monitored, and researched, positioning the CEP as a crucial data interpreter and digital health navigator.
+                    </p>
+                </div>
+                <div class="bg-[#EAF6F6] p-8 rounded-xl shadow-inner">
+                    <h3 class="text-2xl font-bold text-center text-[#0D5C56] mb-6">ACSM Worldwide Fitness Trends for 2025</h3>
+                    <p class="text-center text-gray-600 mb-4 -mt-4">Digital technologies dominate the top trends, signaling a major shift in the industry.</p>
+                    <div class="chart-container h-[500px] md:h-[600px] max-h-[600px]">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                     <div class="mt-8 text-center">
+                        <button id="get-current-trends-btn" class="bg-[#0D5C56] text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-[#147A73] transition-colors duration-300">
+                            Ask for Current Fitness Trends 📈
+                        </button>
+                        <div id="current-trends-output" class="mt-6 p-6 bg-white rounded-lg shadow-md text-gray-700 hidden">
+                            <div class="font-bold text-xl mb-2 text-[#147A73]">Current Fitness Trends Update:</div>
+                            <div id="trends-content"></div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">The Evolving Role of the CEP</h3>
+                    <div class="grid md:grid-cols-3 gap-8 text-center">
+                        <div class="bg-white p-6 rounded-lg shadow-md cursor-pointer hover:bg-gray-50 transition-colors" data-role="Data Interpreter">
+                            <p class="text-4xl mb-3">📊</p>
+                            <h4 class="font-bold text-lg text-[#147A73]">Data Interpreter ✨</h4>
+                            <p class="text-gray-600 text-sm mt-2">Translating data from wearables and apps into actionable clinical insights for patients and physicians.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md cursor-pointer hover:bg-gray-50 transition-colors" data-role="Digital Navigator">
+                            <p class="text-4xl mb-3">🧭</p>
+                            <h4 class="font-bold text-lg text-[#147A73]">Digital Navigator ✨</h4>
+                            <p class="text-gray-600 text-sm mt-2">Guiding patients through the digital health landscape to ensure safe and effective use of technology.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md cursor-pointer hover:bg-gray-50 transition-colors" data-role="Research Translator">
+                            <p class="text-4xl mb-3">🔬</p>
+                            <h4 class="font-bold text-lg text-[#147A73]">Research Translator ✨</h4>
+                            <p class="text-gray-600 text-sm mt-2">Applying cutting-edge, data-intensive research findings to create practical, patient-centered programs.</p>
+                        </div>
+                    </div>
+                     <div id="cep-role-elaboration" class="mt-12 p-8 bg-white rounded-xl shadow-lg border border-gray-100 hidden">
+                        <div class="font-bold text-xl mb-4 text-[#0D5C56]">Detailed Role Explanation:</div>
+                        <div id="elaboration-content" class="text-gray-700">Click on a role above to learn more!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Interactive Report. Synthesized from research on Clinical Exercise Physiology.</p>
+            <p class="text-sm text-gray-400 mt-2">This application is for informational purposes and is based on the provided source documents.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+           
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            const headerHeight = document.getElementById('main-header').offsetHeight;
+
+
+            const observerOptions = {
+                root: null,
+                rootMargin: `-${headerHeight}px 0px 0px 0px`,
+                threshold: 0.4
+            };
+
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+           
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                       mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+
+            function animateValue(obj, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const currentValue = Math.floor(progress * (end - start) + start);
+                    obj.innerHTML = currentValue.toLocaleString();
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+
+            function animateStat(elementId, endValue, prefix = '', suffix = '', duration = 1500) {
+                const element = document.getElementById(elementId);
+                if (!element) return;
+
+
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            let start = 0;
+                            let startTimestamp = null;
+                            const step = (timestamp) => {
+                                if (!startTimestamp) startTimestamp = timestamp;
+                                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                                const currentValue = Math.floor(progress * (endValue - start) + start);
+                                element.textContent = `${prefix}${currentValue.toLocaleString()}${suffix}`;
+                                if (progress < 1) {
+                                    window.requestAnimationFrame(step);
+                                }
+                            };
+                            window.requestAnimationFrame(step);
+                            observer.unobserve(element);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                observer.observe(element);
+            }
+
+
+            animateStat('cost-stat', 1500, '$');
+            animateStat('training-stat', 8, '', ' hrs');
+
+
+            const licensureData = {
+                pros: [
+                    { title: 'Public Protection', text: 'Ensures a minimum professional standard and legally protects the title, preventing untrained individuals from practicing.' },
+                    { title: 'Professional Credibility', text: 'Elevates the profession to the level of other licensed allied health professionals, enhancing respect.' },
+                    { title: 'Insurance Reimbursement', text: 'Improves the potential for insurance reimbursement, a major barrier to implementing "Exercise is Medicine."' },
+                    { title: 'Standardized Education', text: 'Helps universities structure academic programs to meet a consistent, high-quality educational foundation.' }
+                ],
+                cons: [
+                    { title: 'Cost and Burden', text: 'Involves exam and renewal fees for professionals and administrative burden for the state.' },
+                    { title: 'Opposition from Other Professions', text: 'May face political resistance from established professions over perceived overlapping scopes of practice.' },
+                    { title: 'Existing Certifications', text: 'Opponents argue that voluntary certifications (e.g., from ACSM) already ensure a high level of practice.' },
+                    { title: 'Potential Deterrence', text: 'Strict qualifications and ongoing costs could potentially deter new individuals from entering the profession.' }
+                ]
+            };
+
+
+            const licensureContentEl = document.getElementById('licensure-content');
+            function renderLicensure(view) {
+                let html = `
+                    <div class="flex justify-center mb-4 border-b">
+                        <button id="pro-btn" class="flex-1 py-2 text-center font-semibold rounded-t-lg ${view === 'pros' ? 'bg-[#147A73] text-white' : 'bg-gray-100 text-gray-600'}">Arguments For</button>
+                        <button id="con-btn" class="flex-1 py-2 text-center font-semibold rounded-t-lg ${view === 'cons' ? 'bg-red-500 text-white' : 'bg-gray-100 text-gray-600'}">Arguments Against</button>
+                    </div>
+                    <div class="space-y-4">
+                `;
+                licensureData[view].forEach(item => {
+                    html += `
+                        <div class="p-4 rounded-lg ${view === 'pros' ? 'bg-teal-50' : 'bg-red-50'}">
+                            <h4 class="font-bold ${view === 'pros' ? 'text-teal-800' : 'text-red-800'}">${item.title}</h4>
+                            <p class="text-sm text-gray-700">${item.text}</p>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+                licensureContentEl.innerHTML = html;
+
+
+                document.getElementById('pro-btn').addEventListener('click', () => renderLicensure('pros'));
+                document.getElementById('con-btn').addEventListener('click', () => renderLicensure('cons'));
+            }
+            renderLicensure('pros');
+
+
+            const certCtx = document.getElementById('certificationChart').getContext('2d');
+            new Chart(certCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Employers Requiring ACSM Certification (59%)', 'Employers NOT Requiring (41%)'],
+                    datasets: [{
+                        data: [59, 41],
+                        backgroundColor: ['#147A73', '#F0F0F0'],
+                        borderColor: ['#FFFFFF'],
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        title: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#4A4A4A',
+                            titleFont: {
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                size: 14
+                            },
+                            padding: 10,
+                            cornerRadius: 5
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+
+            const trendsData = {
+                labels: [
+                    '#1 Wearable Technology',
+                    '#2 Mobile Exercise Apps',
+                    '#3 Fitness Programs for Older Adults',
+                    '#4 Exercise for Weight Loss',
+                    '#5 Reimbursement for Qualified Professionals',
+                    '#6 Employing Certified Professionals',
+                    '#7 Data-Driven Training Technology',
+                    '#8 Exercise for Mental Health',
+                    '#9 Functional Fitness Training',
+                    '#10 Personal Training'
+                ].reverse(),
+                values: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].reverse()
+            };
+
+
+            const trendsCtx = document.getElementById('trendsChart').getContext('2d');
+            new Chart(trendsCtx, {
+                type: 'bar',
+                data: {
+                    labels: trendsData.labels,
+                    datasets: [{
+                        label: 'Trend Rank',
+                        data: trendsData.values.map((v, i) => trendsData.values.length - i),
+                        backgroundColor: '#147A73',
+                        borderColor: '#0D5C56',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            display: false,
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                },
+                                color: '#4A4A4A'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+
+
+            // Exponential backoff helper for API calls
+            async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (!response.ok) {
+                            if (response.status === 429 || response.status >= 500) {
+                                console.warn(`Retry attempt ${i + 1} for ${url}. Status: ${response.status}`);
+                                await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                                continue;
+                            }
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response;
+                    } catch (error) {
+                        if (i < retries - 1) {
+                            console.warn(`Fetch error, retrying (${i + 1}/${retries}). Delay: ${delay * Math.pow(2, i)}ms. Error: ${error.message}`);
+                            await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                        } else {
+                            throw error;
+                        }
+                    }
+                }
+                throw new Error('Max retries exceeded');
+            }
+
+
+            const apiKey = ""; // API key will be provided by Canvas runtime
+
+
+            // Feature 1: Generate Exercise Tip
+            const generateTipBtn = document.getElementById('generate-tip-btn');
+            const exerciseTipOutput = document.getElementById('exercise-tip-output');
+            const tipContent = document.getElementById('tip-content');
+
+
+            generateTipBtn.addEventListener('click', async () => {
+                exerciseTipOutput.classList.remove('hidden');
+                tipContent.innerHTML = '<div class="loading-spinner"></div> Generating tip...';
+
+
+                try {
+                    let chatHistory = [];
+                    const userPrompt = "Provide a concise, general exercise tip for someone looking to start being more active. Keep it encouraging and actionable.";
+                    chatHistory.push({ role: "user", parts: [{ text: userPrompt }] });
+                    const payload = { contents: chatHistory };
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                   
+                    const response = await fetchWithBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        tipContent.textContent = text;
+                    } else {
+                        tipContent.textContent = "Sorry, I couldn't generate a tip right now. Please try again.";
+                        console.error("Gemini API response structure unexpected:", result);
+                    }
+                } catch (error) {
+                    tipContent.textContent = "Failed to generate tip. Please check your network connection or try again later.";
+                    console.error("Error calling Gemini API for exercise tip:", error);
+                }
+            });
+
+
+            // Feature 2: Elaborate on CEP Role
+            const cepRoleCards = document.querySelectorAll('.grid.md\\:grid-cols-3 > div[data-role]');
+            const cepRoleElaborationSection = document.getElementById('cep-role-elaboration');
+            const elaborationContent = document.getElementById('elaboration-content');
+
+
+            cepRoleCards.forEach(card => {
+                card.addEventListener('click', async () => {
+                    const role = card.getAttribute('data-role');
+                    cepRoleElaborationSection.classList.remove('hidden');
+                    elaborationContent.innerHTML = `<div class="loading-spinner"></div> Elaborating on ${role}...`;
+                    cepRoleElaborationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+
+                    try {
+                        let chatHistory = [];
+                        const userPrompt = `Elaborate on the role of a Clinical Exercise Physiologist as a "${role}". Focus on their responsibilities and impact in modern healthcare, considering current fitness trends. Keep the explanation concise and professional, around 100-150 words.`;
+                        chatHistory.push({ role: "user", parts: [{ text: userPrompt }] });
+                        const payload = { contents: chatHistory };
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                       
+                        const response = await fetchWithBackoff(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const result = await response.json();
+
+
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            const text = result.candidates[0].content.parts[0].text;
+                            elaborationContent.textContent = text;
+                        } else {
+                            elaborationContent.textContent = "Sorry, I couldn't elaborate on this role right now. Please try again.";
+                            console.error("Gemini API response structure unexpected:", result);
+                        }
+                    } catch (error) {
+                        elaborationContent.textContent = "Failed to elaborate on role. Please check your network connection or try again later.";
+                        console.error("Error calling Gemini API for role elaboration:", error);
+                    }
+                });
+            });
+
+
+            // Feature 3: Get Current Fitness Trends Update
+            const getCurrentTrendsBtn = document.getElementById('get-current-trends-btn');
+            const currentTrendsOutput = document.getElementById('current-trends-output');
+            const trendsContent = document.getElementById('trends-content');
+
+
+            getCurrentTrendsBtn.addEventListener('click', async () => {
+                currentTrendsOutput.classList.remove('hidden');
+                trendsContent.innerHTML = '<div class="loading-spinner"></div> Fetching current trends...';
+
+
+                try {
+                    let chatHistory = [];
+                    const userPrompt = "Provide a brief summary of the top 3-5 current fitness trends and explain why they are popular. Focus on trends relevant to health and clinical applications. Keep it concise, around 100-150 words.";
+                    chatHistory.push({ role: "user", parts: [{ text: userPrompt }] });
+                    const payload = { contents: chatHistory };
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                   
+                    const response = await fetchWithBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        trendsContent.textContent = text;
+                    } else {
+                        trendsContent.textContent = "Sorry, I couldn't fetch current trends right now. Please try again.";
+                        console.error("Gemini API response structure unexpected:", result);
+                    }
+                } catch (error) {
+                    trendsContent.textContent = "Failed to fetch current trends. Please check your network connection or try again later.";
+                    console.error("Error calling Gemini API for current trends:", error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
